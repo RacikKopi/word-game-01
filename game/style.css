@@ -1,0 +1,83 @@
+/* Rantai Kata — tema gelap hangat, teks besar dan kontras tinggi. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101a26;
+  color: #f4efe4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 960px; margin: 0 auto; padding: 14px 24px 24px; }
+.screen { text-align: center; }
+h1 { font-size: 48px; letter-spacing: 4px; margin: 4px 0 2px; color: #ffd166; }
+.tagline { font-size: 17px; color: #9fb0c0; margin: 0 0 12px; }
+.rules {
+  text-align: left; background: #182635; border: 1px solid #1f3247;
+  border-radius: 12px; padding: 4px 22px 10px; margin: 0 auto 12px; max-width: 820px;
+}
+.rules h2 { font-size: 17px; margin: 8px 0 4px; color: #f2b705; }
+.rules ol, .rules p { font-size: 15px; line-height: 1.45; margin: 4px 0; }
+.rules li { margin: 4px 0; }
+.twist { color: #ffd166; }
+.best-line { font-size: 17px; margin: 6px 0 10px; }
+.fine { color: #9fb0c0; font-size: 13px; }
+.btn {
+  font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+  padding: 10px 24px; border-radius: 10px; border: 2px solid #f2b705;
+  background: #1f3247; color: #f4efe4; white-space: nowrap;
+}
+.btn.primary { background: #f2b705; color: #241a00; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ---- layar main ---- */
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+.stat { background: #182635; border: 1px solid #1f3247; border-radius: 10px; padding: 8px 4px; }
+.stat-label { display: block; font-size: 13px; color: #9fb0c0; text-transform: uppercase; letter-spacing: 1px; }
+.stat-value { display: block; font-size: 28px; font-weight: 800; }
+.stat-value.lives { color: #f87171; letter-spacing: 2px; }
+.timer { position: relative; height: 26px; background: #182635; border: 1px solid #1f3247; border-radius: 13px; overflow: hidden; margin-bottom: 18px; }
+.timer-fill { height: 100%; width: 100%; background: #4ade80; transition: width 0.1s linear; }
+.timer-fill.low { background: #f87171; }
+.timer-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: #101a26; }
+.word-panel { margin-bottom: 14px; }
+.word-label { font-size: 15px; color: #9fb0c0; text-transform: uppercase; letter-spacing: 2px; }
+.current-word { font-size: 68px; font-weight: 900; line-height: 1.1; color: #ffd166; text-transform: uppercase; }
+.required-note { font-size: 17px; color: #9fb0c0; margin-top: 6px; min-height: 24px; }
+.required-badge {
+  display: inline-block; margin-top: 4px; font-size: 44px; font-weight: 900;
+  background: #f2b705; color: #241a00; border-radius: 12px; padding: 2px 26px;
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.required-badge.pintas { background: #4ade80; }
+.challenge-card {
+  background: #3b1d3a; border: 2px solid #e879f9; color: #f5d0fe;
+  border-radius: 10px; padding: 10px 16px; font-size: 19px; font-weight: 700; margin-bottom: 14px;
+}
+#answer-form { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+#answer-form .btn { flex-shrink: 0; }
+#answer-input {
+  font: inherit; font-size: 24px; padding: 12px 16px; width: 340px;
+  border-radius: 10px; border: 2px solid #f2b705; background: #182635; color: #f4efe4;
+  text-transform: lowercase;
+}
+.feedback { font-size: 19px; min-height: 28px; margin: 6px 0 12px; }
+.feedback.good { color: #4ade80; }
+.feedback.bad { color: #f87171; }
+.feedback.info { color: #9fb0c0; }
+.chain { text-align: left; }
+.chain-label { font-size: 15px; color: #9fb0c0; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; }
+.chain-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.chain-chip {
+  background: #24344a; border-radius: 8px; padding: 6px 12px; font-size: 17px;
+}
+.chain-chip.latest { background: #f2b705; color: #241a00; font-weight: 800; }
+.chain-dot { font-size: 17px; color: #9fb0c0; padding: 6px 2px; }
+
+/* ---- layar akhir ---- */
+.over-reason { font-size: 20px; color: #f87171; }
+.final-score { font-size: 96px; font-weight: 900; color: #ffd166; line-height: 1; }
+.final-label { font-size: 18px; color: #9fb0c0; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+.final p { font-size: 19px; }
+.final-words-label { font-size: 15px; color: #9fb0c0; text-transform: uppercase; letter-spacing: 2px; }
+.final-words { font-size: 18px; line-height: 1.7; color: #9fb0c0; max-width: 760px; margin: 0 auto 22px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

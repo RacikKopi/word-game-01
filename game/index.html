@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rantai Kata — game kata Bahasa Indonesia</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <!-- ============ LAYAR JUDUL ============ -->
+  <section id="screen-title" class="screen">
+    <h1>RANTAI KATA</h1>
+    <p class="tagline">Game kata Bahasa Indonesia — sambung kata dari suku kata terakhirnya.</p>
+    <div class="rules">
+      <h2>Cara Main</h2>
+      <ol>
+        <li>Ketik kata yang <strong>diawali suku kata terakhir</strong> dari kata yang tampil.
+          Contoh: <strong>MAKAN</strong> → <strong>KANTOR</strong> (suku <em>kan</em>).</li>
+        <li><strong>PINTAS:</strong> suku kata buntu (mis. <em>-tor</em>, <em>-ngu</em> — tidak ada
+          kata yang mengawalinya) → sambung <strong>huruf terakhirnya</strong> saja,
+          mis. <strong>RUMAH</strong> (huruf R). Bonus +25.</li>
+        <li><strong>TANTANGAN</strong> tiap jawaban ke-5, ke-10, …: huruf wajib / huruf terlarang /
+          minimal huruf. Bonus +50.</li>
+        <li><strong>3 nyawa.</strong> Kata salah, tidak ada di kamus, sudah dipakai, atau waktu
+          habis mengurangi nyawa. Kombo menaikkan poin sampai x3.</li>
+        <li><strong>Waktu 15 detik</strong> per giliran — makin cepat tiap naik level
+          (8 tautan benar = 1 level).</li>
+      </ol>
+      <h2>Kontrol</h2>
+      <p>Ketik kata lalu tekan <strong>Enter</strong> atau klik <strong>KIRIM</strong>.
+        Tombol <strong>GANTI KATA</strong> (2× per permainan) menukar kata saat ini
+        dengan kata baru.</p>
+      <p class="twist">Wordplay-nya: bukan huruf terakhir, melainkan <strong>suku kata
+        terakhir</strong> — dan suku kata yang buntu justru membuka jalan pintas.</p>
+    </div>
+    <p class="best-line">Skor terbaik: <strong id="best-title">0</strong></p>
+    <button id="btn-start" class="btn primary">MULAI MAIN</button>
+    <p class="fine">Kamus 620 kata Bahasa Indonesia di dalam game — tanpa internet.</p>
+  </section>
+
+  <!-- ============ LAYAR MAIN ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Skor</span><span class="stat-value" id="stat-score">0</span></div>
+      <div class="stat"><span class="stat-label">Kombo</span><span class="stat-value" id="stat-combo">x1.0</span></div>
+      <div class="stat"><span class="stat-label">Nyawa</span><span class="stat-value lives" id="stat-lives">♥♥♥</span></div>
+      <div class="stat"><span class="stat-label">Level</span><span class="stat-value" id="stat-level">1</span></div>
+      <div class="stat"><span class="stat-label">Tautan</span><span class="stat-value" id="stat-links">0</span></div>
+    </div>
+    <div class="timer" aria-label="Sisa waktu">
+      <div class="timer-fill" id="timer-fill"></div>
+      <span class="timer-text" id="timer-text">15 dtk</span>
+    </div>
+    <div class="word-panel">
+      <div class="word-label">Kata saat ini</div>
+      <div class="current-word" id="current-word">—</div>
+      <div class="required-note" id="required-note"></div>
+      <div class="required-badge" id="required-badge">—</div>
+    </div>
+    <div class="challenge-card" id="challenge-card" hidden>
+      <span id="challenge-text"></span>
+    </div>
+    <form id="answer-form" autocomplete="off">
+      <input id="answer-input" type="text" placeholder="Ketik katamu…" maxlength="24" aria-label="Kata jawaban">
+      <button id="btn-submit" class="btn primary" type="submit">KIRIM</button>
+      <button id="btn-skip" class="btn" type="button">GANTI KATA (<span id="skip-count">2</span>)</button>
+    </form>
+    <p class="feedback" id="feedback"></p>
+    <div class="chain">
+      <div class="chain-label">Rantai kata:</div>
+      <div class="chain-list" id="chain-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ LAYAR AKHIR ============ -->
+  <section id="screen-over" class="screen" hidden>
+    <h1>RANTAI PUTUS!</h1>
+    <p class="over-reason" id="over-reason"></p>
+    <div class="final">
+      <div class="final-score" id="final-score">0</div>
+      <div class="final-label">skor akhir</div>
+      <p>Skor terbaik: <strong id="final-best">0</strong> · Tautan benar: <strong id="final-links">0</strong></p>
+    </div>
+    <p class="final-words-label">Rantaimu:</p>
+    <p class="final-words" id="final-words"></p>
+    <button id="btn-restart" class="btn primary">MAIN LAGI</button>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
